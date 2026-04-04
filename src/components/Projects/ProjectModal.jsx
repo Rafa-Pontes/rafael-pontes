@@ -7,7 +7,7 @@ export function ProjectModal({ project, onClose }) {
   const modalRef   = useRef(null)
   const closeBtnRef = useRef(null)
 
-=  useEffect(() => {
+useEffect(() => {
     closeBtnRef.current?.focus()
   }, [])
 
