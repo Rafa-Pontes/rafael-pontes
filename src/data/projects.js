@@ -1,60 +1,51 @@
-import labambaImg from '../assets/labamba.png'
-import pokematchImg from '../assets/PokéMatchImg.png'
-import simuImg from '../assets/simuImg.png'
-import educonnectImg from '../assets/educonnect.png' 
+import labambaImg from '../assets/labamba.webp'
+import pokematchImg from '../assets/PokéMatchImg.webp'
+import simuImg from '../assets/simuImg.webp'
+import educonnectImg from '../assets/educonnect.webp'
 
-export const myProjects = [
+export const digitalProjects = [
   {
     id: 'educonnect',
     title: 'EduConnect Agenda',
-    description: 'Aplicativo mobile desenvolvido para facilitar o agendamento de reuniões entre pais e a equipe escolar.',
+    category: 'Protótipo mobile',
+    technologies: ['React Native', 'Expo', 'TypeScript'],
+    description: 'Aplicativo mobile desenvolvido para facilitar o agendamento de reuniões entre pais, responsáveis e a equipe escolar, promovendo uma comunicação mais ágil e eficiente.',
     img: educonnectImg,
-    link: 'https://github.com/Rafa-Pontes/EduconnectAgenda', 
-    stack: ['React Native', 'JavaScript', 'Mobile'],
-    features: [
-      '> Interface mobile intuitiva e responsiva',
-      '> Sistema de agendamento de horários',
-      '> Foco na comunicação e rotina escolar',
-    ],
-  },
-  {
-    id: 'labamba',
-    title: 'Labamba',
-    description: 'Projeto físico inspirado no clássico brinquedo de parque de diversões, com foco em eletrônica e integração de hardware.',
-    img: labambaImg,
-    link: 'https://github.com/Rafael705/Labamba',
-    stack: ['Arduino', 'C++', 'Microcontroladores'],
-    features: [
-      '> Lógica de programação em C++',
-      '> Controle de motores e iluminação LED',
-      '> Integração de hardware e software',
-    ],
+    alt: 'Interface mobile do EduConnect Agenda',
+    link: 'https://github.com/Rafa-Pontes/EduconnectAgenda',
   },
   {
     id: 'pokematch',
     title: 'PokéMatch',
-    description: 'App de memória inspirado no universo Pokémon.',
+    category: 'Jogo web',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Criei um jogo da memória para desafiar o jogador a encontrar pares de Pokémon em até 60 segundos. Implementei o tabuleiro, três níveis de dificuldade e um ranking por tempo.',
     img: pokematchImg,
+    alt: 'Tabuleiro do jogo da memória PokéMatch',
     link: 'https://github.com/Rafa-Pontes/MemoryGame',
-    demoLink: 'https://memory-game-zeta-hazel.vercel.app/', 
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    features: [
-      '> Sistema de cartas dinâmico',
-      '> Controle de tempo e pontuação',
-      '> Múltiplos níveis de dificuldade',
-    ],
+    demoLink: 'https://memory-game-zeta-hazel.vercel.app/',
   },
   {
     id: 'simulador',
     title: 'Simulador de Lançamento',
-    description: 'Projeto de estudos de cinemática para simular lançamentos físicos no navegador.',
+    category: 'Simulação interativa',
+    technologies: ['JavaScript', 'Canvas'],
+    description: 'Para ajudar a entender como o ângulo e a força afetam um lançamento, desenvolvi um simulador que calcula e desenha a trajetória no Canvas.',
     img: simuImg,
+    alt: 'Interface do simulador de lançamento',
     link: 'https://github.com/Rafa-Pontes/SimularDeLan-amento',
-    stack: ['JavaScript', 'Canvas', 'Física'],
-    features: [
-      '> Simulação de trajetória em tempo real',
-      '> Controle interativo de ângulo e força',
-      '> Visualização gráfica de dados físicos',
-    ],
+    demoLink: 'https://rafa-pontes.github.io/SimularDeLan-amento/',
+  },
+]
+
+export const labProjects = [
+  {
+    id: 'labamba',
+    title: 'Labamba',
+    technologies: ['Arduino', 'C++'],
+    description: 'Construí um brinquedo de parque em miniatura. O Arduino executa o código em C++ que controla os motores e os LEDs.',
+    img: labambaImg,
+    alt: 'Protótipo físico do brinquedo Labamba',
+    link: 'https://github.com/Rafael705/Labamba',
   },
 ]

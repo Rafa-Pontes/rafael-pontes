@@ -1,61 +1,32 @@
-// src/components/Header/Header.jsx
-import { useState, useEffect } from 'react'
-import './headerStyle.css'
+import { useRef, useState } from 'react'
+import { FiMoreVertical } from 'react-icons/fi'
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
 
-  // Fecha o menu ao redimensionar para desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) setMenuOpen(false)
-    }
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
-
-  // Trava o scroll quando menu está aberto
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [menuOpen])
-
-  const closeMenu = () => setMenuOpen(false)
+  function closeOnEscape(event) {
+    if (event.key !== 'Escape' || !menuOpen) return
+    setMenuOpen(false)
+    menuButtonRef.current.focus()
+  }
 
   return (
-    <>
-      <header className="main-header">
-        <div className="logo">
-          <span className="accent">&gt;_ </span>
-          rafael.dev
-        </div>
-
-        {/* Botão hamburguer (só aparece no mobile via CSS) */}
-        <button
-          className={`hamburger ${menuOpen ? 'open' : ''}`}
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={menuOpen}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <nav className={menuOpen ? 'open' : ''} aria-label="Navegação principal">
-          <a href="#sobre"       onClick={closeMenu}><span className="accent">//</span> Sobre</a>
-          <a href="#habilidades" onClick={closeMenu}><span className="accent">//</span> Tecnologias</a>
-          <a href="#projetos"    onClick={closeMenu}><span className="accent">//</span> Projetos</a>
-          <a href="#contato"     onClick={closeMenu}><span className="accent">//</span> Contato</a>
-        </nav>
-      </header>
-
-      {/* Overlay clicável fecha o menu */}
-      <div
-        className={`nav-overlay ${menuOpen ? 'open' : ''}`}
-        onClick={closeMenu}
-        aria-hidden="true"
-      />
-    </>
+    <header className="shell site-header" onKeyDown={closeOnEscape}>
+      <a className="site-mark" href="#inicio" aria-label="Rafael Pontes, início" onClick={() => setMenuOpen(false)}>
+        RP<span>.</span>
+      </a>
+      <button className="icon-button site-menu-toggle" type="button" ref={menuButtonRef}
+        aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="site-nav"
+        onClick={() => setMenuOpen(open => !open)}>
+        <FiMoreVertical aria-hidden="true" />
+      </button>
+      <nav className="site-nav" id="site-nav" data-open={menuOpen} aria-label="Navegação principal">
+        <a href="#habilidades" onClick={() => setMenuOpen(false)}>Tecnologias</a>
+        <a href="#projetos" onClick={() => setMenuOpen(false)}>Projetos</a>
+        <a href="#trajetoria" onClick={() => setMenuOpen(false)}>Trajetória</a>
+        <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+      </nav>
+    </header>
   )
 }

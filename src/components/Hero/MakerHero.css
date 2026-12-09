@@ -1,0 +1,127 @@
+.maker-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(2rem, 7vw, 7rem) max(6vw, calc((100% - 1200px) / 2));
+  color: #20282b;
+  background: #f2f1ee;
+  color-scheme: light;
+}
+
+.maker-role,
+.maker-instrument-heading,
+.maker-notes {
+  font-family: ui-monospace, monospace;
+}
+
+.maker-role {
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.maker-intro h1 {
+  font-size: clamp(3.5rem, 8.5vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+}
+
+.maker-intro h1 span {
+  color: #ed3786;
+}
+
+.maker-description {
+  max-width: 36ch;
+  margin-block: 1.6rem;
+}
+
+.maker-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 0.65rem;
+  background: #ed3786;
+  color: #171015;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.maker-instrument {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #c8c9c4;
+  border-radius: 1.3rem;
+  background: #e6e6e0;
+}
+
+.maker-guitar {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.maker-instrument-heading,
+.maker-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.maker-instrument-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.maker-hint {
+  font-size: 0.8rem;
+}
+
+.maker-led {
+  width: 0.65rem;
+  height: 0.65rem;
+  background: #68716b;
+  border-radius: 50%;
+}
+
+.maker-led[data-active="true"] {
+  background: #0cca4a;
+  box-shadow: 0 0 8px #0cca4a;
+}
+
+.maker-notes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.maker-notes button {
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid #566166;
+  border-bottom-width: 4px;
+  border-radius: 0.55rem;
+  background: #273e47;
+  color: white;
+  cursor: pointer;
+}
+
+.maker-notes button[data-active="true"] {
+  background: #ed3786;
+  color: #171015;
+  transform: translateY(2px);
+}
+
+.maker-hero :focus-visible {
+  outline: 3px solid #a31659;
+  outline-offset: 4px;
+}
+
+@media (max-width: 740px) {
+  .maker-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3rem 1.15rem 1.5rem;
+  }
+}

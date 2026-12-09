@@ -1,27 +1,22 @@
 import { Header } from './components/Header/header'
 import { Hero } from './components/Hero/hero'
-import { About } from './components/About/about'
+import { Projects } from './components/Projects'
 import { Skills } from './components/Skills/skills'
-import Experience from './components/Experience/Experience'
-import { Projects } from './components/Projects/index'
+import { Experience } from './components/About/about'
 import { Footer } from './components/Footer/Footer'
 
-function App() {
+export default function App() {
   return (
     <>
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <Header />
-
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
-        <About />
         <Skills />
-        <Experience />
         <Projects />
+        <Experience />
       </main>
-
       <Footer />
     </>
   )
 }
-
-export default App

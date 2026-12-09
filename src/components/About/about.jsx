@@ -1,74 +1,67 @@
-// src/components/About/About.jsx
-import './aboutStyle.css'
+import { useState } from 'react'
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { experiences } from '../../data/experience'
 
 export function About() {
-  const skills = [
-    {
-      num: '01',
-      name: 'Front-End',
-      tags: 'React · JS ES6+\nHTML5 · CSS3 · Vite',
-    },
-    {
-      num: '02',
-      name: 'Ferramentas',
-      tags: 'Git · GitHub · Azure\nFigma · Blender',
-    },
-    {
-      num: '03',
-      name: 'Extras',
-      tags: 'Java · C++\nArduino · ESP',
-    },
-  ]
+  return (
+    <p>
+      Sou Rafael Pontes, tenho 20 anos e sou de São Paulo. Estudo Análise e Desenvolvimento de Sistemas na Unicsul e venho construindo minha trajetória como desenvolvedor web. Gosto de aprender na prática, seja criando interfaces com React ou experimentando ideias na bancada com Arduino.
+    </p>
+  )
+}
 
-  // FIX: Parágrafos separados em array para renderizar corretamente
-  const paragraphs = [
-    'E aí, tudo bem?',
-    'Sou estudante de Análise e Desenvolvimento de Sistemas, em formação como desenvolvedor front-end.',
-    'Tenho experiência prática com HTML, CSS e JavaScript, desenvolvendo projetos acadêmicos e pessoais, além de trabalhos com Arduino e automação.',
-    'Busco uma oportunidade de estágio onde eu possa aplicar meus conhecimentos na prática, evoluir tecnicamente e contribuir com soluções eficientes e bem estruturadas.',
-    'Gosto de transformar ideias em interfaces funcionais e estou expandindo meus estudos para o back-end, com foco em me tornar um desenvolvedor full stack.',
-  ]
+export function Experience() {
+  const [selectedDate, setSelectedDate] = useState(experiences[0].date)
+  const selectedIndex = experiences.findIndex(item => item.date === selectedDate)
+  const selected = experiences[selectedIndex]
 
   return (
-    <section id="sobre" className="about-section">
-
-      <div className="about-label">
-        <span className="about-label-num">01. </span>
-        Sobre Mim
-      </div>
-
-      <div className="about-hero">
-        <h2 className="about-headline">
-          Desenvolvedor <em>front-end</em><br />
-          focado em JavaScript<span className="about-cursor" />
-        </h2>
-
-        {/* FIX: Cada parágrafo em seu próprio <p> para espaçamento correto */}
-        <div className="about-sub">
-          {paragraphs.map((text, i) => (
-            <p key={i} style={{ marginBottom: i < paragraphs.length - 1 ? '1rem' : 0 }}>
-              {text}
-            </p>
-          ))}
+    <section className="trajectory shell" id="trajetoria" aria-labelledby="trajectory-title" tabIndex={-1}>
+      <h2 id="trajectory-title">Trajetória</h2>
+      <div className="trajectory-timeline">
+        <div className="trajectory-controls">
+          <button className="icon-button" type="button" aria-label="Marco anterior"
+            disabled={selectedIndex === 0} onClick={() => setSelectedDate(experiences[selectedIndex - 1].date)}>
+            <FiChevronLeft aria-hidden="true" />
+          </button>
+          <p>Selecione uma data</p>
+          <button className="icon-button" type="button" aria-label="Próximo marco"
+            disabled={selectedIndex === experiences.length - 1} onClick={() => setSelectedDate(experiences[selectedIndex + 1].date)}>
+            <FiChevronRight aria-hidden="true" />
+          </button>
+        </div>
+        <div
+          className="trajectory-dates"
+          role="radiogroup"
+          aria-label="Marcos da trajetória"
+        >
+          <div className="trajectory-wheel" style={{ '--selected-index': selectedIndex }}>
+            {experiences.map((item, index) => (
+              <label className="trajectory-date" key={item.date} data-planned={item.planned} style={{ '--date-index': index }}>
+                <input
+                  type="radio"
+                  name="trajectory-date"
+                  aria-label={`${item.month} ${item.date.slice(0, 4)}${item.planned ? ', previsão' : ''}`}
+                  checked={selectedDate === item.date}
+                  onChange={() => setSelectedDate(item.date)}
+                  aria-controls="trajectory-detail"
+                />
+                <time dateTime={item.date}>
+                  <span>{item.month}</span>
+                  <strong>{item.date.slice(0, 4)}</strong>
+                </time>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div className="trajectory-detail" id="trajectory-detail" aria-live="polite" aria-atomic="true">
+          <div key={selectedDate}>
+            <h3>{selected.title}</h3>
+            {selected.organization && <p className="trajectory-organization">{selected.organization}</p>}
+            <p>{selected.description}</p>
+          </div>
         </div>
       </div>
-
-      <div className="about-divider" />
-
-      <div className="about-skills-row" aria-label="Áreas de conhecimento">
-        {skills.map((skill) => (
-          <div className="about-skill" key={skill.num}>
-            <span className="about-skill-num">{skill.num}</span>
-            <h3 className="about-skill-name">{skill.name}</h3>
-            <p className="about-skill-tags">
-              {skill.tags.split('\n').map((line, i) => (
-                <span key={i}>{line}<br /></span>
-              ))}
-            </p>
-          </div>
-        ))}
-      </div>
-
     </section>
   )
 }

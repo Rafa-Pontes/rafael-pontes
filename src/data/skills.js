@@ -1,27 +1,55 @@
-import { SiArduino, SiBlender, SiReactos, SiGooglesheets  } from 'react-icons/si'
+import { FaJava } from 'react-icons/fa'
+import { PiMicrosoftExcelLogoFill } from 'react-icons/pi'
 import {
-  FaJs,
-  FaReact,
-  FaJava,
-  FaGithub,
-  FaFigma,
-  FaHtml5,
-  FaCss3Alt,
-  FaGitAlt,
-} from 'react-icons/fa'
+  SiArduino, SiCplusplus, SiCss, SiFigma, SiGit, SiGithub, SiHtml5,
+  SiJavascript, SiMysql, SiNodedotjs, SiReact, SiTypescript,
+} from 'react-icons/si'
+import { TbBrandReactNative } from 'react-icons/tb'
 
-export const mySkills = [
-  { id: 'html5',         name: 'HTML5',        icon: FaHtml5,   color: '#E34F26' },
-  { id: 'css3',          name: 'CSS3',         icon: FaCss3Alt, color: '#1572B6' },
-  { id: 'javascript',    name: 'JavaScript',   icon: FaJs,      color: '#F7DF1E' },
-  { id: 'react',         name: 'React',        icon: FaReact,   color: '#61DAFB' },
-  { id: 'react-native',  name: 'React Native', icon: SiReactos, color: '#61DAFB' },
-  { id: 'java',          name: 'Java',         icon: FaJava,    color: '#ED8B00' },
-  { id: 'git',           name: 'Git',          icon: FaGitAlt,  color: '#F05032' },
-  { id: 'github',        name: 'GitHub',       icon: FaGithub,  color: '#FFFFFF' },
-  { id: 'figma',         name: 'Figma',        icon: FaFigma,   color: '#F24E1E' },
-  { id: 'blender',       name: 'Blender 3D',   icon: SiBlender, color: '#EA7600' },
-  { id: 'arduino',       name: 'Arduino',      icon: SiArduino, color: '#00979D' },
-  { id: 'excel',         name:  'Excel',       icon: SiGooglesheets, color: '#217346' },
-
+export const skillGroups = [
+  {
+    id: 'frontend',
+    area: 'Front-end',
+    tools: [
+      { name: 'React', icon: SiReact, color: '#61DAFB', use: 'Interfaces web' },
+      { name: 'HTML', icon: SiHtml5, color: '#E34F26', use: 'Estrutura de páginas' },
+      { name: 'CSS', icon: SiCss, color: '#663399', use: 'Layouts responsivos' },
+      { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E', use: 'Interações e jogos web' },
+      { name: 'TypeScript', icon: SiTypescript, color: '#3178C6', use: 'Tipagem de código' },
+    ],
+  },
+  {
+    id: 'mobile',
+    area: 'Mobile',
+    tools: [
+      { name: 'React Native', icon: TbBrandReactNative, color: '#61DAFB', use: 'Aplicativos mobile' },
+    ],
+  },
+  {
+    id: 'backend',
+    area: 'Back-end',
+    tools: [
+      { name: 'Java', icon: FaJava, color: '#E76F00', use: 'Estudos de programação' },
+      { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E', use: 'Scripts de automação' },
+      { name: 'MySQL', icon: SiMysql, color: '#4479A1', use: 'Consultas em bancos relacionais' },
+    ],
+  },
+  {
+    id: 'hardware',
+    area: 'Hardware',
+    tools: [
+      { name: 'Arduino', icon: SiArduino, color: '#00979D', use: 'Protótipos interativos' },
+      { name: 'C++', icon: SiCplusplus, color: '#659AD2', use: 'Controle de motores e LEDs' },
+    ],
+  },
+  {
+    id: 'tools',
+    area: 'Ferramentas',
+    tools: [
+      { name: 'Git', icon: SiGit, color: '#F05032', use: 'Controle de versões' },
+      { name: 'GitHub', icon: SiGithub, color: '#F8F4F5', use: 'Publicação de código' },
+      { name: 'Figma', icon: SiFigma, color: '#A259FF', use: 'Protótipos de interface' },
+      { name: 'Excel', icon: PiMicrosoftExcelLogoFill, color: '#33C481', use: 'Planilhas e relatórios' },
+    ],
+  },
 ]
