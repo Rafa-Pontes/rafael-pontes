@@ -34,8 +34,7 @@ export function Footer() {
   return (
     <footer className="contact shell" id="contato" aria-labelledby="contact-title" tabIndex={-1}>
       <div className="contact-main">
-        <h2 id="contact-title">Contato</h2>
-        <p>Vamos conversar sobre uma vaga ou um projeto?</p>
+        <h2 id="contact-title">Vamos<br/>construir<br/><span>algo?</span></h2>
         <ul className="contact-links" role="list">
           {contacts.map(({ name, href, icon, color }) => (
             <li key={name}>
@@ -52,8 +51,9 @@ export function Footer() {
         </ul>
       </div>
       <div className="contact-bottom">
-        <small>© {new Date().getFullYear()} Rafael Pontes</small>
+        <small>Rafael Pontes · Itaquera, SP</small>
         <div className="project-links">
+          <a href="/creditos.html">Créditos</a>
           <a href={resume} download="Rafael-Pontes-Curriculo.pdf">Currículo (PDF)</a>
           <a href="#inicio">Voltar ao início</a>
         </div>

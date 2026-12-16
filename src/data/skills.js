@@ -1,7 +1,7 @@
 import { FaJava } from 'react-icons/fa'
 import { PiMicrosoftExcelLogoFill } from 'react-icons/pi'
 import {
-  SiArduino, SiCplusplus, SiCss, SiFigma, SiGit, SiGithub, SiHtml5,
+  SiArduino, SiBlender, SiClaude, SiCplusplus, SiCss, SiFigma, SiGit, SiGithub, SiHtml5, SiOpenai,
   SiJavascript, SiMysql, SiNodedotjs, SiReact, SiTypescript,
 } from 'react-icons/si'
 import { TbBrandReactNative } from 'react-icons/tb'
@@ -49,7 +49,10 @@ export const skillGroups = [
       { name: 'Git', icon: SiGit, color: '#F05032', use: 'Controle de versões' },
       { name: 'GitHub', icon: SiGithub, color: '#F8F4F5', use: 'Publicação de código' },
       { name: 'Figma', icon: SiFigma, color: '#A259FF', use: 'Protótipos de interface' },
+      { name: 'Blender 3D', icon: SiBlender, color: '#E87D0D', use: 'Modelagem 3D' },
       { name: 'Excel', icon: PiMicrosoftExcelLogoFill, color: '#33C481', use: 'Planilhas e relatórios' },
+      { name: 'ChatGPT', icon: SiOpenai, color: '#10A37F', use: 'Inteligência artificial' },
+      { name: 'Claude', icon: SiClaude, color: '#D97757', use: 'Inteligência artificial' },
     ],
   },
 ]
